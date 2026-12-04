@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+gw2_cheap_unlocks_cache_*.json
+gw2_cheap_unlocks*.csv
+gw2_cheap_unlocks_report*.html
+gw2_cheap_unlocks_error.log

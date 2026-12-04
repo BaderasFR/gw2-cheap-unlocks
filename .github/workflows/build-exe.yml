@@ -1,0 +1,28 @@
+# Construit LeDenicheur.exe sur un serveur Windows de GitHub.
+# - Manuel : onglet "Actions" > "Build Windows exe" > "Run workflow" (l'exe est dans les "Artifacts").
+# - Automatique : en poussant un tag (ex. v1.0.0), l'exe est joint à la "Release" correspondante.
+name: Build Windows exe
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --onefile --name LeDenicheur gw2_cheap_unlocks.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LeDenicheur-windows
+          path: dist/LeDenicheur.exe
+      - if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/LeDenicheur.exe
